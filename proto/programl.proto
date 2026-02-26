@@ -1,0 +1,93 @@
+syntax = "proto2";
+
+package programl;
+
+message BytesList {
+  repeated bytes value = 1;
+}
+
+message FloatList {
+  repeated float value = 1;
+}
+
+message Int64List {
+  repeated int64 value = 1;
+}
+
+message Feature {
+  oneof kind {
+    BytesList bytes_list = 1;
+    FloatList float_list = 2;
+    Int64List int64_list = 3;
+  }
+}
+
+message FeatureList {
+  repeated Feature feature = 1;
+}
+
+message FeatureLists {
+  map<string, FeatureList> feature_list = 1;
+}
+
+message Features {
+  map<string, Feature> feature = 1;
+}
+
+message Node {
+  enum Type {
+    INSTRUCTION = 0;
+    VARIABLE = 1;
+    CONSTANT = 2;
+  }
+  required Type type = 1;
+  required string text = 2;
+  optional int32 function = 4;
+  optional int32 block = 7;
+  optional Features features = 8;
+}
+
+message Edge {
+  enum Flow {
+    CONTROL = 0;
+    DATA = 1;
+    CALL = 2;
+  }
+  required Flow flow = 1;
+  optional int32 position = 2;
+  required int32 source = 3;
+  required int32 target = 4;
+  optional Features features = 5;
+}
+
+message Function {
+  required string name = 1;
+  optional int32 module = 2;
+  optional Features features = 3;
+}
+
+message Module {
+  required string name = 1;
+  optional Features features = 2;
+}
+
+message ProgramGraph {
+  repeated Node node = 1;
+  repeated Edge edge = 2;
+  repeated Function function = 4;
+  repeated Module module = 5;
+  optional Features features = 6;
+}
+
+message ProgramGraphFeatures {
+  optional FeatureLists node_features = 1;
+  optional FeatureLists edge_features = 2;
+  optional FeatureLists function_features = 3;
+  optional FeatureLists module_features = 4;
+  optional Features features = 5;
+}
+
+message ProgramGraphFeaturesList {
+  optional Features context = 1;
+  repeated ProgramGraphFeatures graph = 2;
+}

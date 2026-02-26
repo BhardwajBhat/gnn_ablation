@@ -1,0 +1,11 @@
+[project]
+name = "nodes"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "networkx>=3.6.1",
+    "protobuf>=4.25.0",
+    "grpcio-tools>=1.60.0",
+    "torch>=2.3.0",
+    "numpy>=2.4.2",
+]
